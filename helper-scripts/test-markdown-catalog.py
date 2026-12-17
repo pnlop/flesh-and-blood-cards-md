@@ -2,10 +2,13 @@
 """Integration tests for catalog content and relative links."""
 
 import importlib.util
+import json
 from pathlib import Path
 import posixpath
 import re
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 
 spec = importlib.util.spec_from_file_location(
@@ -40,6 +43,23 @@ class MarkdownCatalogTests(unittest.TestCase):
         page = self.card_page('Auge von Ophidia', 'german')
         self.assertRegex(page, r'\[English\]\(.*?/english/cards/e/eye-of-ophidia--.*?\.md\)')
         self.assertRegex(page, r'\*\*\[sortiere 2 um\]\(.*?/sortiere-x-um--.*?\.md\)\*\*')
+
+    def test_snapshot_accepts_crlf_but_rejects_modified_json(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / 'pin.json'
+            data = root / 'cards.json'
+            manifest.write_text(json.dumps({
+                'repository': catalog_module.UPSTREAM_URL,
+                'commit': 'a' * 40,
+                'files': {data.name: catalog_module.source_digest(b'[]\n')},
+            }), encoding='utf-8')
+            with patch.multiple(catalog_module, ROOT=root, SOURCE_MANIFEST=manifest, SOURCE_FILES=(data.name,)):
+                data.write_bytes(b'[]\r\n')
+                self.assertEqual(catalog_module.verify_source()['commit'], 'a' * 40)
+                data.write_bytes(b'[{}]\n')
+                with self.assertRaisesRegex(ValueError, 'cards.json'):
+                    catalog_module.verify_source()
 
     def test_all_relative_markdown_links_resolve(self):
         pages = {p.as_posix() for p in self.catalog.pages}

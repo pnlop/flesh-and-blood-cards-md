@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/the-fab-cube/flesh-and-blood-cards",
+  "commit": "cd479c9876a97bed142e4963ce7f84e747f3c976",
+  "files": {
+    "json/english/art-variation.json": "593d9c663c9eabd1a6c4902a57a1033d83d387999fee9b007736fe776b5482e0",
+    "json/english/card-face-association.json": "1050ed7ac88f229d51a7a038ce0dbe2cc588208f4c7fe612f25dee3b8cd700ce",
+    "json/english/card-reference.json": "47937a0d82d54e83f9bb77cd79f0e959a3a0f1d0ea9ce6fafe588fe8064b6079",
+    "json/english/card.json": "7801eb826afaa3540961a079268fb68228233fe46a297ae3bf33dfee6d925393",
+    "json/english/edition.json": "7c8d0be19833e5f240817c41b3f06c68a38364b4b48cd2617c32b84c9ae14633",
+    "json/english/foiling.json": "4bb5d4f53f07f3cdb9c9764564732aa7a814db0b24e156160eac09f7085a3811",
+    "json/english/icon.json": "571151332c7101f29e40a13b1e312dbfbbf3f344bd780970836a3c54feaf3a76",
+    "json/english/keyword.json": "558f54ac748b704277ccd5dc19d192cd6294c5de69cfa0e20d54572b557e6f9f",
+    "json/english/rarity.json": "c1c9eed54ac87f238f8fe96d7d8105dd4c5de5310e00d0ef76890bfc477be31e",
+    "json/english/set.json": "3dbc1c121366f90b4adf742479d5c184ea37b5535e0c2ec6bd90b0b7de810879",
+    "json/french/card.json": "1072cd1060119e46d591439d9ffe3d5b6bbcdb802ba836bebb93933c1689cd49",
+    "json/french/keyword.json": "88dd9d3732c125a9168adb6860ef197de9246434fc136c4a7ac2745346ce7e11",
+    "json/french/set.json": "a64a2c44899421b90283e4d36c787223f61edfae64d1299dc6a963f1cfde8029",
+    "json/german/card.json": "726b7ee084db3162786b668c9d086c833b6cf9a41fdd43c025f569f8684dcdd0",
+    "json/german/keyword.json": "2a1d7a8377a29c0e521964966ff4e99f7166d86dbac289e145a05de2b3a4f178",
+    "json/german/set.json": "1bb45e54ee6c5824a41857c5b3ee5ba2d5ff76c433bade42a193272865842dc3",
+    "json/italian/card.json": "706ceb24568781a313f7a664f102110128fc7fe43400fdf280e4c39379491f48",
+    "json/italian/keyword.json": "32f0e0b490c9783a886968000fb1c3fcf8a929de8ece11ea1c83c7bf095d27cb",
+    "json/italian/set.json": "a29970a602ac6b51747266dea8844a3d6725cd81929c3f68c816c1dc6c885f6c",
+    "json/spanish/card.json": "55f8d5528b2635178e1bf60d892d86253dd4abe90fa93dd5633e4968f3097b5d",
+    "json/spanish/keyword.json": "74588b7c3057540522bc928b8005c8cbe9a99c584cee66eb66b62f8ccc396054",
+    "json/spanish/set.json": "dc376eabbc7198a843cbacafac3f4d476b987345f413e7a9342f7e29c6efd1c0"
+  }
+}

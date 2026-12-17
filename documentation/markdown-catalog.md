@@ -1,6 +1,6 @@
 # Markdown catalog
 
-[Browse the catalog](../markdown/README.md). It is generated from the JSON data maintained by [The Fab Cube and its contributors](https://github.com/the-fab-cube/flesh-and-blood-cards). The upstream CSV files are retained; the generator reads the normalized JSON exports so it can use printings, keyword IDs, and curated card relationships without duplicating the upstream CSV conversion.
+[Browse the catalog](../markdown/README.md). It is generated from a pinned snapshot of the JSON data maintained by [The Fab Cube and its contributors](https://github.com/the-fab-cube/flesh-and-blood-cards). The generator uses the exports listed in [`data/upstream.json`](../data/upstream.json), not the upstream CSVs or CSV conversion tools. The manifest records the source repository, commit, and SHA-256 of each input (with LF line endings). Other inherited files are retained for reference and are not updated by the snapshot command.
 
 ## What the links mean
 
@@ -20,17 +20,25 @@ python helper-scripts/generate-markdown-catalog.py --check
 python helper-scripts/test-markdown-catalog.py
 ```
 
-If changing the CSV data, update the JSON exports with the upstream tools first. Edit source data or the generator, not the generated pages under `markdown/`.
+The generator verifies the pinned inputs before building. Edit the generator for changes to Markdown output; do not hand-edit the generated pages or the upstream snapshot files.
 
-## Publish as a GitHub fork
+## Update the upstream snapshot
 
-1. On GitHub, use **Fork** on [the original repository](https://github.com/the-fab-cube/flesh-and-blood-cards). Creating an unrelated repository or uploading only the Markdown folder will not mark it as a fork.
-2. In this local checkout, replace `YOUR-USERNAME` with your GitHub username and run:
+Updates are deliberate; do not merge the upstream branch into the library just to refresh card data. Start with a clean working tree. In a fresh clone of the library, add the `upstream` remote once if it does not already exist:
 
-   ```sh
-   git remote add origin https://github.com/YOUR-USERNAME/flesh-and-blood-cards.git
-   git push -u origin markdown-catalog
-   ```
+```sh
+git remote add upstream https://github.com/the-fab-cube/flesh-and-blood-cards.git
+```
 
-   If your fork has a different name, use its actual URL. If `origin` already points to your fork, skip the `git remote add` command. The `upstream` remote points to the original project.
-3. On your fork, select `markdown-catalog` to browse the catalog. You can make that branch the default if you want the catalog link to be visible on the fork’s home page.
+Fetch upstream, inspect the available changes, and select a full 40-character commit SHA from an upstream branch. Replace `FULL_UPSTREAM_COMMIT_SHA` in the commands below:
+
+```sh
+git fetch upstream
+git log --oneline -10 upstream/develop
+python helper-scripts/generate-markdown-catalog.py --update-source FULL_UPSTREAM_COMMIT_SHA
+python helper-scripts/generate-markdown-catalog.py
+python helper-scripts/generate-markdown-catalog.py --check
+python helper-scripts/test-markdown-catalog.py
+```
+
+The refresh command copies only the pinned JSON inputs from that commit and rewrites the manifest; it does not merge history or touch the CSVs. Review and commit the manifest, changed JSON files, and regenerated Markdown together. The manifest and catalog index then point to the same source commit.
