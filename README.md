@@ -2,6 +2,8 @@
 
 [Patreon](https://www.patreon.com/TheFabCube) &#183; [Discord](https://discord.gg/NRKZsmEJm2) &#183; [Releases](https://github.com/the-fab-cube/flesh-and-blood-cards/releases)
 
+**Markdown edition:** [Browse the linked card catalog](markdown/README.md) or read the [regeneration and fork instructions](documentation/markdown-catalog.md). The original JSON and CSV files remain available in this fork.
+
 ## Table of Contents
 
 1. [General Overview](#general-overview)
